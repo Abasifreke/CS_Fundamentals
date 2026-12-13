@@ -1,11 +1,15 @@
 function twoSum(nums: number[], target: number): number[] {
-    const diff = {};
-    for (let i = 0; i < nums.length; i++) {
-        if (diff[target - nums[i]] != null && diff[target - nums[i]] !== i) {
-            return [diff[target - nums[i]], i];
+    const indexMap: Record<number, number> = {};
+
+    for (const [i, n] of nums.entries()) {
+        const complement = target - n;
+
+        if (indexMap[complement] !== undefined) {
+            return [indexMap[complement], i];
         }
-        diff[nums[i]] = i;
+
+        indexMap[n] = i;
     }
 
-    return [-1, -1];
-};
+    return [];
+}
